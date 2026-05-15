@@ -5,6 +5,7 @@ import type {
   GamePhase,
   GameEvent,
   GameEventHandler,
+  GameEventType,
   PieceType,
   Rotation,
   ScoreState,
@@ -12,10 +13,8 @@ import type {
 } from "./types";
 import { DEFAULT_CONFIG, getSpeedForLevel } from "./constants";
 import {
-  getShape,
   getWallKicks,
   getSpawnCol,
-  getFilledCells,
   ALL_PIECE_TYPES,
 } from "./pieces";
 import {

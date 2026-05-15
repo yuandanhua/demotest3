@@ -88,7 +88,7 @@ export function getGhostPosition(
   boardRows: number,
   boardCols: number,
 ): ActivePiece {
-  let ghost: ActivePiece = {
+  const ghost: ActivePiece = {
     ...piece,
     position: { ...piece.position },
   };

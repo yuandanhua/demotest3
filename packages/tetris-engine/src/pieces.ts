@@ -187,8 +187,7 @@ const KICKS_I: KickTable = {
   "0>3": [[0, 0], [-1, 0], [2, 0], [-1, 2], [2, -1]],
 };
 
-// O piece never kicks
-const KICKS_O: KickTable = {};
+// O piece never kicks — no separate table needed, handled by getWallKicks
 
 // ── Public API ──
 
