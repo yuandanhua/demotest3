@@ -1,0 +1,24 @@
+{
+  "name": "@autodev/tetris-engine",
+  "version": "0.1.0",
+  "description": "Pure TypeScript Tetris core engine — framework-agnostic, no UI dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
