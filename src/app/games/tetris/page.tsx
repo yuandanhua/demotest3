@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useTranslation } from "@/i18n/use-translation";
 import { useTetrisGame } from "@/client/hooks/useTetrisGame";
 import { useBattleGame } from "@/client/hooks/useBattleGame";
 import { useKeyboardInput } from "@/client/hooks/useKeyboardInput";
@@ -22,6 +23,7 @@ import type { Difficulty } from "@autodev/tetris-engine";
 type PageMode = "menu" | "modeSelect" | "single" | "battle";
 
 export default function TetrisPage() {
+  const { t } = useTranslation();
   const [pageMode, setPageMode] = useState<PageMode>("menu");
   const [showSettings, setShowSettings] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
@@ -102,6 +104,9 @@ export default function TetrisPage() {
         <MainMenu
           onStart={game.selectMode}
           onSettings={() => setShowSettings(true)}
+          onExit={() => {
+            if (typeof window !== "undefined") window.close();
+          }}
         />
       );
     case "modeSelect":
@@ -140,9 +145,9 @@ export default function TetrisPage() {
               {isPaused && game.screen === "playing" && (
                 <div className="absolute inset-0 z-40 flex items-center justify-center rounded-lg bg-black/60 backdrop-blur-sm">
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-white">Paused</div>
+                    <div className="text-3xl font-bold text-white">{t.tetris.game.paused}</div>
                     <div className="mt-2 text-sm text-gray-400">
-                      Press P to resume
+                      {t.tetris.game.pausedHint}
                     </div>
                   </div>
                 </div>

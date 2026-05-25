@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+import { useTranslation } from "@/i18n/use-translation";
 import type { ScoreState } from "@autodev/tetris-engine";
 
 interface GameHUDProps {
@@ -16,13 +18,24 @@ function formatTime(ms: number): string {
 }
 
 export function GameHUD({ score, startTime, isPaused }: GameHUDProps) {
+  const { t } = useTranslation();
+  const pausedElapsedRef = useRef(0);
+
   const elapsed = startTime ? Date.now() - startTime : 0;
+
+  // Freeze displayed time while paused
+  if (isPaused && elapsed > 0) {
+    pausedElapsedRef.current = elapsed;
+  } else if (!isPaused) {
+    pausedElapsedRef.current = 0;
+  }
+  const displayElapsed = isPaused ? pausedElapsedRef.current : elapsed;
 
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-gray-700 bg-gray-900/80 p-4">
       <div>
         <div className="text-xs font-bold uppercase tracking-wider text-gray-400">
-          Score
+          {t.tetris.game.score}
         </div>
         <div className="mt-1 font-mono text-2xl font-bold text-white">
           {score.score.toLocaleString()}
@@ -30,7 +43,7 @@ export function GameHUD({ score, startTime, isPaused }: GameHUDProps) {
       </div>
       <div>
         <div className="text-xs font-bold uppercase tracking-wider text-gray-400">
-          Level
+          {t.tetris.game.level}
         </div>
         <div className="mt-1 font-mono text-xl font-bold text-cyan-400">
           {score.level}
@@ -38,7 +51,7 @@ export function GameHUD({ score, startTime, isPaused }: GameHUDProps) {
       </div>
       <div>
         <div className="text-xs font-bold uppercase tracking-wider text-gray-400">
-          Lines
+          {t.tetris.game.lines}
         </div>
         <div className="mt-1 font-mono text-xl font-bold text-green-400">
           {score.lines}
@@ -47,10 +60,10 @@ export function GameHUD({ score, startTime, isPaused }: GameHUDProps) {
       {startTime && (
         <div>
           <div className="text-xs font-bold uppercase tracking-wider text-gray-400">
-            Time
+            {t.tetris.game.time}
           </div>
           <div className="mt-1 font-mono text-lg text-gray-300">
-            {formatTime(isPaused ? elapsed : elapsed)}
+            {formatTime(displayElapsed)}
           </div>
         </div>
       )}

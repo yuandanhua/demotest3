@@ -10,7 +10,6 @@ import {
   type Board,
   type ActivePiece,
   type ScoreState,
-  getGhostPosition,
 } from "@autodev/tetris-engine";
 
 export type GameScreen = "menu" | "modeSelect" | "playing" | "gameOver";
