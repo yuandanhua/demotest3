@@ -4,16 +4,17 @@ import { useTranslation } from "@/i18n/use-translation";
 
 interface ModeSelectProps {
   onSelect: () => void;
+  onAISelect: () => void;
   onBack: () => void;
 }
 
-export function ModeSelect({ onSelect, onBack }: ModeSelectProps) {
+export function ModeSelect({ onSelect, onAISelect, onBack }: ModeSelectProps) {
   const { t } = useTranslation();
 
   const modes = [
-    { key: "single", label: t.tetris.modeSelect.singlePlayer, enabled: true },
-    { key: "ai", label: t.tetris.modeSelect.aiBattle, enabled: false },
-    { key: "multi", label: t.tetris.modeSelect.multiplayer, enabled: false },
+    { key: "single", label: t.tetris.modeSelect.singlePlayer, enabled: true, action: onSelect },
+    { key: "ai", label: t.tetris.modeSelect.aiBattle, enabled: true, action: onAISelect },
+    { key: "multi", label: t.tetris.modeSelect.multiplayer, enabled: false, action: undefined },
   ];
 
   return (
@@ -26,7 +27,7 @@ export function ModeSelect({ onSelect, onBack }: ModeSelectProps) {
           {modes.map((mode) => (
             <button
               key={mode.key}
-              onClick={mode.enabled ? onSelect : undefined}
+              onClick={mode.enabled ? mode.action : undefined}
               disabled={!mode.enabled}
               className={`min-w-[220px] rounded-lg px-8 py-3 text-lg font-bold transition-colors ${
                 mode.enabled

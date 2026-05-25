@@ -55,3 +55,33 @@ export {
 
 // Constants
 export { DEFAULT_CONFIG, LEVEL_SPEEDS, LINE_SCORES, getSpeedForLevel } from "./constants";
+
+// AI system
+export { AIPlayer, type AIPlayerConfig } from "./ai-player";
+export {
+  type AIWeights,
+  type DifficultyConfig,
+  type Difficulty,
+  type Placement,
+  DIFFICULTY_PRESETS,
+  evaluateBoard,
+  findBestPlacement,
+} from "./ai-evaluator";
+
+// Garbage line system
+export {
+  type GarbageConfig,
+  DEFAULT_GARBAGE_CONFIG,
+  calcGarbageToSend,
+  addGarbageLines,
+} from "./garbage";
+
+// Battle manager
+export {
+  BattleManager,
+  type BattlePhase,
+  type BattleWinner,
+  type BattleState,
+  type BattleEventHandler,
+  type BattleConfig,
+} from "./battle-manager";

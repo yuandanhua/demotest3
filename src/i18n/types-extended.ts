@@ -1613,6 +1613,16 @@ export interface ExtendedTranslationDictionarySections extends TailTranslationDi
       back: string;
       resetConfirm: string;
     };
+    battle: {
+      selectDifficulty: string;
+      easy: string;
+      medium: string;
+      hard: string;
+      you: string;
+      ai: string;
+      youWin: string;
+      youLose: string;
+    };
   };
 
   // Message Bubble

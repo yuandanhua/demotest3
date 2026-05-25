@@ -1589,6 +1589,16 @@ export const zhExtended: ExtendedTranslationDictionarySections = {
       back: "\u8fd4\u56de",
       resetConfirm: "\u786e\u5b9a\u6062\u590d\u6240\u6709\u6309\u952e\u4e3a\u9ed8\u8ba4\u8bbe\u7f6e\uff1f",
     },
+    battle: {
+      selectDifficulty: "\u9009\u62e9\u96be\u5ea6",
+      easy: "\u7b80\u5355",
+      medium: "\u4e2d\u7b49",
+      hard: "\u56f0\u96be",
+      you: "\u4f60",
+      ai: "AI",
+      youWin: "\u4f60\u8d62\u4e86\uff01",
+      youLose: "AI \u83b7\u80dc",
+    },
   },
 
   ...zhTail,

@@ -1589,6 +1589,16 @@ export const enExtended: ExtendedTranslationDictionarySections = {
       back: "Back",
       resetConfirm: "Reset all key bindings to defaults?",
     },
+    battle: {
+      selectDifficulty: "Select Difficulty",
+      easy: "Easy",
+      medium: "Medium",
+      hard: "Hard",
+      you: "You",
+      ai: "AI",
+      youWin: "You Win!",
+      youLose: "AI Wins",
+    },
   },
 
   ...enTail,

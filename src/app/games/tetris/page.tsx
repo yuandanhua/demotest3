@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useTetrisGame } from "@/client/hooks/useTetrisGame";
+import { useBattleGame } from "@/client/hooks/useBattleGame";
 import { useKeyboardInput } from "@/client/hooks/useKeyboardInput";
 import { loadKeyBindings } from "@/client/config/keys";
 import type { KeyBindings } from "@/client/config/keys";
@@ -13,35 +14,88 @@ import { HoldZone } from "@/client/components/tetris/HoldZone";
 import { GameHUD } from "@/client/components/tetris/GameHUD";
 import { GameOverOverlay } from "@/client/components/tetris/GameOverOverlay";
 import { SettingsPanel } from "@/client/components/tetris/SettingsPanel";
+import { BattleView } from "@/client/components/tetris/BattleView";
+import { BattleGameOverOverlay } from "@/client/components/tetris/BattleGameOverOverlay";
+import { DifficultySelect } from "@/client/components/tetris/DifficultySelect";
+import type { Difficulty } from "@autodev/tetris-engine";
+
+type PageMode = "menu" | "modeSelect" | "single" | "battle";
 
 export default function TetrisPage() {
-  const game = useTetrisGame();
+  const [pageMode, setPageMode] = useState<PageMode>("menu");
   const [showSettings, setShowSettings] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [keyBindings] = useState<KeyBindings>(loadKeyBindings);
 
+  // Single player
+  const game = useTetrisGame();
+  // Battle mode
+  const battle = useBattleGame();
+
   const togglePause = useCallback(() => {
-    if (!game.engine) return;
-    if (isPaused) {
-      game.engine.resume();
-      setIsPaused(false);
-    } else {
-      game.engine.pause();
-      setIsPaused(true);
+    if (pageMode === "single") {
+      if (!game.engine) return;
+      if (isPaused) {
+        game.engine.resume();
+        setIsPaused(false);
+      } else {
+        game.engine.pause();
+        setIsPaused(true);
+      }
     }
-  }, [game.engine, isPaused]);
+  }, [pageMode, game.engine, isPaused]);
 
   useKeyboardInput({
-    engine: game.engine,
+    engine: pageMode === "single" ? game.engine : null,
     keyBindings,
     onPause: togglePause,
-    disabled: game.screen !== "playing" || showSettings,
+    disabled: pageMode !== "single" || showSettings,
   });
 
   if (showSettings) {
     return <SettingsPanel onBack={() => setShowSettings(false)} />;
   }
 
+  // ── Battle mode ──
+  if (pageMode === "battle") {
+    switch (battle.screen) {
+      case "difficultySelect":
+        return (
+          <DifficultySelect
+            onSelect={(d: Difficulty) => battle.startBattle(d)}
+            onBack={battle.backFromDifficulty}
+          />
+        );
+      case "playing":
+      case "gameOver":
+        if (!battle.playerState || !battle.aiState) return null;
+        return (
+          <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-b from-gray-950 to-gray-900">
+            <BattleView
+              playerState={battle.playerState}
+              aiState={battle.aiState}
+              winner={battle.winner}
+              startTime={battle.startTime}
+              isPaused={false}
+            />
+            {battle.screen === "gameOver" && (
+              <BattleGameOverOverlay
+                winner={battle.winner}
+                onRestart={battle.restartBattle}
+                onMenu={() => {
+                  setPageMode("menu");
+                  battle.goToMenu();
+                }}
+              />
+            )}
+          </div>
+        );
+      default:
+        return null;
+    }
+  }
+
+  // ── Single player & menu ──
   switch (game.screen) {
     case "menu":
       return (
@@ -53,7 +107,14 @@ export default function TetrisPage() {
     case "modeSelect":
       return (
         <ModeSelect
-          onSelect={game.startGame}
+          onSelect={() => {
+            setPageMode("single");
+            game.startGame();
+          }}
+          onAISelect={() => {
+            setPageMode("battle");
+            battle.selectDifficulty();
+          }}
           onBack={game.backFromModeSelect}
         />
       );

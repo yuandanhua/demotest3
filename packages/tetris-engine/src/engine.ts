@@ -26,6 +26,7 @@ import {
   findFullRows,
   clearRows,
 } from "./board";
+import { addGarbageLines } from "./garbage";
 import { updateScore, calcSoftDropScore, calcHardDropScore } from "./scoring";
 
 // ── Bag randomizer (7-bag system) ──
@@ -253,6 +254,51 @@ export class TetrisEngine {
 
     this.state.canHold = false;
     this.emit("hold");
+    return true;
+  }
+
+  // ── Public API: Garbage injection (for battle mode) ──
+
+  /**
+   * Inject garbage rows at the bottom of the board.
+   * Returns true if garbage was injected without overflow, false if game over.
+   */
+  injectGarbage(count: number): boolean {
+    if (this.state.phase !== "playing" || count <= 0) return false;
+
+    const result = addGarbageLines(this.state.board, count);
+    if (result.overflow) {
+      this.gameOver();
+      return false;
+    }
+
+    this.state.board = result.board;
+
+    // If current piece is now colliding with the new board, try to respawn
+    if (this.state.currentPiece) {
+      if (collides(
+        this.state.board,
+        this.state.currentPiece,
+        this.config.boardRows,
+        this.config.boardCols,
+      )) {
+        // Try moving piece up
+        const piece = this.state.currentPiece;
+        const moved: ActivePiece = {
+          ...piece,
+          position: { row: piece.position.row - count, col: piece.position.col },
+        };
+        if (canPlace(this.state.board, moved, this.config.boardRows, this.config.boardCols)) {
+          this.state.currentPiece = moved;
+        } else {
+          // Can't place piece — game over
+          this.gameOver();
+          return false;
+        }
+      }
+    }
+
+    this.emit("stateChange");
     return true;
   }
 
